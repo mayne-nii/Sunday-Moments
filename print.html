@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Customize Your Print - Sunday Moments</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="nav-left">
+        <a href="index.html" class="back-btn">
+          <i class="ph ph-arrow-left"></i> Back to Gallery
+        </a>
+        <h1>Sunday Moments</h1>
+      </div>
+      <ul>
+        <li><a href="index.html">Gallery</a></li>
+        <li><a href="findme.html">Find Me</a></li>
+        <li><a href="#" id="login-btn">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section - Slideshow of Frame Sizes & Styles -->
+  <section id="hero-slideshow">
+    <div class="slideshow-container">
+      <div class="slideshow-track" id="slideshow-track">
+        <!-- Slides will be dynamically inserted by JS -->
+      </div>
+      <button class="slide-nav prev" id="slide-prev">
+        <i class="ph ph-caret-left"></i>
+      </button>
+      <button class="slide-nav next" id="slide-next">
+        <i class="ph ph-caret-right"></i>
+      </button>
+    </div>
+    <div class="slideshow-caption" id="slideshow-caption">
+      <h3>4x6 • Wooden Frame</h3>
+      <p>Classic wooden frame perfect for small spaces</p>
+    </div>
+  </section>
+
+  <!-- Main Print Customization Section -->
+  <section id="print-customizer">
+    <div class="customizer-container">
+      <!-- Left: Live Frame Preview -->
+      <div class="preview-area">
+        <div class="frame-preview" id="frame-preview">
+          <div class="wall-background">
+           <div class="frame-mockup" id="frame-mockup">
+              <img id="frame-bg" src="images/4x6.png" alt="Frame">
+              <img id="preview-image" alt="Your photo" style="display:none;">
+              <div id="no-photo-placeholder">
+                 <i class="ph ph-image" style="font-size:32px; color:#c0c0c0;"></i>
+                 <span>No photo selected.<br>Go back to the gallery<br>and click Print & Frame.</span>
+              </div>
+           </div>
+          </div>
+        </div>
+        <p class="preview-note">
+          <i class="ph ph-info"></i> Live preview shows how your print will look
+        </p>
+      </div>
+
+      <!-- Right: Settings Sidebar -->
+      <div class="settings-area">
+        <h2>Customize Your Print</h2>
+        <p class="photo-title" id="photo-title">Loading photo...</p>
+
+        <!-- Size Selection -->
+        <div class="setting-group">
+          <label>Print Size</label>
+          <div class="size-options">
+            <button class="size-btn" data-size="4x6">
+              <span class="size-name">4x6</span>
+              <span class="size-desc">Small</span>
+            </button>
+            <button class="size-btn" data-size="18x25">
+              <span class="size-name">18x25</span>
+              <span class="size-desc">XX Large</span>
+            </button>
+            <button class="size-btn" data-size="8x10">
+              <span class="size-name">8x10</span>
+              <span class="size-desc">Large</span>
+            </button>
+            <button class="size-btn" data-size="11x14">
+              <span class="size-name">11x14</span>
+              <span class="size-desc">Extra Large</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Frame Style Selection -->
+        <div class="setting-group">
+          <label>Frame Style</label>
+          <div class="style-options">
+            <button class="style-btn" data-style="slim">
+              <i class="ph ph-frame-corners"></i>
+              <span>Slim</span>
+            </button>
+            <button class="style-btn" data-style="classic">
+              <i class="ph ph-picture-in-picture"></i>
+              <span>Classic</span>
+            </button>
+            <button class="style-btn" data-style="bold">
+              <i class="ph ph-square"></i>
+              <span>Bold</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Frame Color Selection -->
+        <div class="setting-group">
+          <label>Frame Color</label>
+          <div class="color-options">
+            <button class="color-btn" data-color="white">
+              <span class="color-swatch white"></span>
+              <span>White</span>
+            </button>
+            <button class="color-btn" data-color="black">
+              <span class="color-swatch black"></span>
+              <span>Black</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Price & Checkout -->
+        <div class="price-summary">
+          <div class="price-row">
+            <span>Base Print</span>
+            <span id="base-price">$4.99</span>
+          </div>
+          <div class="price-row">
+            <span>Frame</span>
+            <span id="frame-price">+$8.00</span>
+          </div>
+          <div class="price-row total">
+            <span>Total</span>
+            <span id="total-price">$12.99</span>
+          </div>
+        </div>
+
+        <button id="checkout-btn" class="checkout-btn">
+          <i class="ph ph-shopping-cart"></i> Proceed to Checkout
+        </button>
+
+        <p class="info-note">
+          <i class="ph ph-shield-check"></i> Premium quality prints • Satisfaction guaranteed
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy;2026 Sunday Moments. All rights reserved.</p>
+    <p>LoveWorldUccMedia</p>
+  </footer>
+
+  <script type="module" src="print.js"></script>
+</body>
+</html>

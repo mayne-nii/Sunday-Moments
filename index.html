@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunday Moments</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e60023">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Sunday Moments">
+    <link rel="apple-touch-icon" href="icons-192.png">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+      <div id="splash-screen">
+        <div class="splash-content">
+          <img src="images/logo.svg" alt="Sunday Moments Logo" class="splash-logo">
+          <h1 class="splash-title">SUNDAY MOMENTS</h1>
+          <p class="splash-tap">Tap anywhere to continue</p>
+        </div>
+      </div>
+    <header>
+        <nav>
+            <h1>Sunday Moments</h1>
+            <ul>
+                <li><a href="index.html">Gallery</a></li>
+                <li><a href="findme.html">Find Me</a></li>
+                <li>
+                    <a href="index.html" id="login-btn">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <!-- Desktop hero content -->
+        <div class="hero-desktop">
+          <h2>Captured in Service</h2>
+          <p>Find and download your sunday moments<br>
+             or request for a framed one   
+          </p>
+          <a href="#" id="search-btn"><i class="ph ph-magnifying-glass"></i> Search In Gallery</a>
+          <div id="search-bar" style="display:none; margin-top:24px;">
+            <input type="text" id="search-input" placeholder="Search by title or date..." style="
+                 padding: 14px 24px;
+                 border-radius: 25px;
+                 border: 2px solid #e60023;
+                 font-family: 'Nunito', sans-serif;
+                 font-size: 15px;
+                 width: 360px;
+                 max-width: 100%;
+                 outline: none;
+            ">
+          </div>
+        </div>
+
+        <!-- Mobile hero content -->
+        <div class="hero-mobile">
+          
+          <h2 class="hero-mobile-h1">Each <span>Sunday,</span><br>Captured.</h2>
+          <p class="hero-mobile-p">Find, download and frame your favourite moments<br>
+            from service
+          </p>
+          <a href="#" id="search-btn-mobile" class="hero-mobile-btn">
+            <i class="ph ph-magnifying-glass"></i> Search in Gallery
+          </a>
+          <div id="search-bar-mobile" style="display:none; margin-top:16px;">
+            <input type="text" id="search-input-mobile" placeholder="Search by title or date..." style="
+                 padding: 13px 20px;
+                 border-radius: 25px;
+                 border: 2px solid #e60023;
+                 font-family: 'Nunito', sans-serif;
+                 font-size: 14px;
+                 width: 100%;
+                 outline: none;
+            ">
+          </div>
+        </div>
+    </section>
+
+    <!-- Mobile stats bar -->
+    <div id="mobile-stats">
+      <div class="m-stat">
+        <span class="m-stat-num" id="m-stat-count">—</span>
+        <span class="m-stat-lbl">Photos</span>
+      </div>
+      <div class="m-stat-div"></div>
+      <div class="m-stat">
+        <span class="m-stat-num" id="m-stat-sundays">—</span>
+        <span class="m-stat-lbl">Sundays</span>
+      </div>
+      <div class="m-stat-div"></div>
+      <div class="m-stat">
+        <span class="m-stat-num">Free</span>
+        <span class="m-stat-lbl">Downloads</span>
+      </div>
+    </div>
+
+    <section id="gallery">
+        
+        <div class="photo-grid">
+            
+        </div>
+    </section>
+
+    <div id="modal" class="modal-overlay" style="display:none;">
+
+        <div class="modal-container">
+
+            <button id="modal-back" >
+              <i class="ph ph-arrow-left"></i>
+            </button>
+            <button id="modal-close">
+               <i class="ph ph-x-circle"></i>
+            </button>>
+
+            <div class="modal-left">
+                <img id="modal-img" src="" alt="">
+                <h3 id="modal-title"></h3>
+                <p id="modal-date"></p>
+                <p id="modal-photographer" style="color:#e60023; font-size:13px; font-weight:600;"></p>
+                <a id="modal-download" href="" download>
+                    Download Photo
+                </a>
+                <a id="modal-print" href="print.html" print>
+                    Print & Frame
+                </a>
+                <hr class="modal-divider">
+
+                <div class="modal-more">
+                    <h4>Others you may like</h4>
+                    <div class="phot-grid" id="modal-bottom-grid"></div>
+                </div>
+            </div>
+
+          <div class="modal-right">
+            <h4>More from this Sunday</h4>
+            <div class="related-grid" id="related-grid"></div>
+            <h4 style="margin-top: 24px;">More Sundays</h4>
+            <div class="related-grid" id="more-grid"></div>
+          </div>
+        </div>
+    </div>
+
+     <footer>
+        <p>&copy;2026 Sunday Moments. All rights reserved.</p>
+        <p>LoveWorldUccMedia</p>
+    </footer>
+
+    <!-- Mobile bottom nav -->
+    <nav id="mobile-bottom-nav"></nav>
+
+ <script type="module" src="script.js"></script>
+ <script type="module">
+   import { registerNotifications } from './notifications.js';
+
+   // Register service worker
+   if ('serviceWorker' in navigator) {
+     window.addEventListener('load', function() {
+       navigator.serviceWorker.register('/sw.js')
+         .then(function(reg) {
+           console.log('SW registered:', reg.scope);
+         })
+         .catch(function(err) {
+           console.log('SW registration failed:', err);
+         });
+     });
+   }
+
+   // Ask for notification permission after splash is dismissed
+   document.querySelector('#splash-screen').addEventListener('click', function() {
+     setTimeout(registerNotifications, 2000);
+   });
+ </script>
+</body>
+</html>

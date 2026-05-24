@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Photos - Sunday Moments</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <h1>Sunday Moments</h1>
+      <ul>
+        <li><a href="index.html">Gallery</a></li>
+        <li><a href="findme.html">Find Me</a></li>
+        <li><a href="#" id="login-btn">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="upload-hero">
+    <div class="upload-container">
+
+      <div class="upload-header">
+        <i class="ph-fill ph-cloud-arrow-up"></i>
+        <h2>Upload Sunday Photos</h2>
+        <p><strong>Restricted Access
+           </strong><br>
+           Media team only
+        </p>
+      </div>
+
+      <div id="access-denied" style="display:none;">
+        <div class="denied-card">
+          <i class="ph-fill ph-lock" style="font-size:48px; color:#e60023;"></i>
+          <h3>Access Denied</h3>
+          <p>You are not authorised to upload photos. Please contact the admin for help.</p>
+          <a href="index.html" class="back-btn">Back to Gallery</a>
+        </div>
+      </div>
+
+      <div id="upload-form" style="display:none;">
+
+        <div class="batch-info">
+          <h3>Batch Information</h3>
+          <p>This applies to all photos in this upload</p>
+
+          <div class="form-group">
+            <label>Service Date</label>
+            <input type="date" id="service-date">
+          </div>
+
+          <div class="form-group">
+            <label>Title / Notes</label>
+            <input type="text" id="service-title" placeholder="e.g. Youth Ablaze, Fellowship Sunday, Jersey Sunday">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Photographer</label>
+          <input type="text" id="photographer-name" placeholder="e.g Brother Mayne">
+        </div>
+
+        <div class="upload-zone" id="upload-zone">
+          <i class="ph-fill ph-images"></i>
+          <h3>Select Photos</h3>
+          <p>Choose multiple photos from your iPhone or device</p>
+          <label for="photo-files" class="select-btn">
+            <i class="ph-fill ph-upload-simple"></i> Choose Photos
+          </label>
+          <input type="file" id="photo-files" multiple accept="image/*" style="display:none;">
+        </div>
+
+        <div id="preview-section" style="display:none;">
+          <div class="preview-header">
+            <h3 id="preview-count">0 photos selected</h3>
+            <button id="clear-btn">Clear all</button>
+          </div>
+          <div class="preview-grid" id="preview-grid"></div>
+          <button id="upload-btn">
+            <i class="ph-fill ph-cloud-arrow-up"></i> Upload All Photos
+          </button>
+        </div>
+
+        <div id="upload-progress" style="display:none;">
+          <div class="progress-info">
+            <p id="progress-text">Uploading 0 of 0...</p>
+            <p id="progress-percent">0%</p>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="upload-success" style="display:none;">
+          <i class="ph-fill ph-check-circle" style="font-size:56px; color:#22c55e;"></i>
+          <h3>Upload Complete!</h3>
+          <p id="success-count">0 files uploaded successfully</p>
+          <button id="notify-btn" style="
+            background: #111;
+            color: #fff;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 25px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto 12px;
+          ">
+            <i class="ph ph-bell-ringing"></i> Notify Members
+          </button>
+          <button id="upload-more-btn">Upload More</button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <script type="module" src="upload.js"></script>
+</body>
+</html>
